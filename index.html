@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analytics Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; color: #333; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .stats-container { background: #f9f9f9; border-radius: 8px; padding: 15px; margin-top: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .month-entry { border-bottom: 1px solid #ddd; padding: 8px 0; }
+        .month-entry:last-child { border-bottom: none; }
+        .success { color: #27ae60; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Business Analytics Dashboard</h1>
+    <div id="dashboard" class="stats-container">
+        <p>Generating real-time business insights...</p>
+    </div>
+
+    <script>
+        function runSimulation() {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = "<strong>--- Starting 6-Month Business Simulation ---</strong><br><br>";
+            
+            let users = 100;
+            const marketingBudget = 500;
+            const churnRate = 0.05;
+
+            for (let month = 1; month <= 6; month++) {
+                // Logic: Random leads based on budget
+                let newLeads = Math.floor(Math.random() * (marketingBudget / 10)) + 10;
+                let lostUsers = Math.floor(users * churnRate);
+                
+                users = users + newLeads - lostUsers;
+                let revenue = users * 20;
+
+                const entry = document.createElement('div');
+                entry.className = 'month-entry';
+                entry.innerHTML = `Month ${month}: <span class="success">${users}</span> Users | Revenue: <strong>$${revenue.toLocaleString()}</strong>`;
+                dashboard.appendChild(entry);
+            }
+
+            const footer = document.createElement('p');
+            footer.innerHTML = "<br><span class='success'>Simulation Complete! Suiii!</span>";
+            dashboard.appendChild(footer);
+        }
+
+        // Run the simulation as soon as the page loads
+        window.onload = runSimulation;
+    </script>
+</body>
+</html>
